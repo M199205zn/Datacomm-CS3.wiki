@@ -186,9 +186,6 @@ A simple VLAN setup typically includes:
 ---
 
 #### **Diagram Description**
-I will now generate a clear diagram showing a VLAN setup with labeled VLANs, switches, trunk links, and inter-VLAN routing.
-
-Here is the diagram illustrating a **VLAN (Virtual Local Area Network) setup**. It depicts multiple VLANs (e.g., HR, Finance, and IT) connected to a managed switch with a trunk link and inter-VLAN routing via a router. Let me know if you need further explanations or modifications!
 ---
 #### **Perimeter Networks**
 - **Definition**: 
@@ -449,12 +446,7 @@ The diagram showcases a wireless LAN where multiple devices communicate with an 
 
 #### **Diagram 3: VLAN**
 - **Setup**: Logical segmentation of one physical LAN into two VLANs (e.g., for employees and guests).  
-```plaintext
-[PC1 - VLAN 1] ---- [Switch] ---- [Router] ---- [Internet]
-[PC2 - VLAN 1]        |         |
-[PC3 - VLAN 2]       [Server]
-[PC4 - VLAN 2]
-```
+
 - **Description**:  
   - VLAN 1 and VLAN 2 are logically separated even though they share the same physical infrastructure.  
   - Data between VLANs is isolated for security.
@@ -495,13 +487,5 @@ The diagram showcases a wireless LAN where multiple devices communicate with an 
   1. Sketch the physical connections.
   2. Label each device (e.g., PC1, Switch, Printer).
   3. Identify the connection type (wired or wireless).
-
-#### **Activity 2: Case Study**
-- **Scenario**: A company wants to set up a VLAN to separate employee and guest traffic.  
-- **Task**:
-  1. Design a VLAN configuration.
-  2. Explain its benefits (e.g., security, bandwidth management).
-
----
 
 ---
