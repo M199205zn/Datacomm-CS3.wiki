@@ -2,10 +2,18 @@
 <hr>
 <h3><strong>1. Network Topologies</strong></h3>
 <p>A network topology refers to the arrangement of nodes (devices) and connections in a network. It determines how data flows between devices and influences performance, scalability, and fault tolerance.</p>
+
+![image](https://github.com/user-attachments/assets/49a3548a-f99c-4031-8ceb-b5b6d886ce7c)
+
+
 <h4><strong>Types of Network Topologies:</strong></h4>
 <ol>
 <li>
 <p><strong>Physical Topology</strong></p>
+
+![image](https://github.com/user-attachments/assets/edbede0e-7d38-4746-bf53-ecb995dc06bf)
+
+
 <ul>
 <li>Refers to the physical arrangement of devices and cables.</li>
 </ul>
@@ -13,6 +21,10 @@
 <li>
 <p><strong>Logical Topology</strong></p>
 <ul>
+
+![image](https://github.com/user-attachments/assets/a5258a16-13da-423b-a0df-5314bc03ca04)
+
+
 <li>Describes the path data takes within the network, independent of its physical layout.</li>
 </ul>
 </li>
@@ -106,12 +118,19 @@
 <p><strong>Based on Media Type:</strong></p>
 <ul>
 <li><strong>Twisted Pair:</strong>
+
+![image](https://github.com/user-attachments/assets/d8b2a5fa-63dc-4545-bd7e-8c90cfe49d14)
+
 <ul>
 <li>Example: 1000BASE-T.</li>
 </ul>
 </li>
 <li><strong>Fiber Optic:</strong>
 <ul>
+
+![image](https://github.com/user-attachments/assets/6d54a981-d943-4b89-a9b6-7cf8526fd3b3)
+
+
 <li>Example: 10GBASE-SR (short range) and 10GBASE-LR (long range).</li>
 </ul>
 </li>
