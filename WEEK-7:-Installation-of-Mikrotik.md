@@ -1,7 +1,9 @@
 # To install MikroTik software on Windows, follow these steps:
 
 
-## Video Tutorial guidelines: https://www.youtube.com/watch?v=iRX4j3KGgCU
+### Video Tutorial guidelines: 
+- Installation of Mikrotik: https://www.youtube.com/watch?v=iRX4j3KGgCU
+- Configure Mikrotik to Windows (Filipino dub): https://www.youtube.com/watch?v=2yRFXmdtjaM
 
 ### **1. Choose the MikroTik Software**
 MikroTik provides different software solutions. The two main options for Windows users are:
