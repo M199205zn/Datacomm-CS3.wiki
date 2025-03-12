@@ -83,44 +83,27 @@ Suppose you need **4 subnets** from the `192.168.1.0/24` network.
 
 <html><head></head><body><p>Let's break down the subnetting process step by step for the <strong>192.168.1.0/24</strong> network.</p>
 <hr>
-<h3><strong>1. Original Network Information</strong></h3>
-<ul>
-<li><strong>Network Address</strong>: <code inline="">192.168.1.0</code></li>
-<li><strong>CIDR Notation</strong>: <code inline="">/24</code></li>
-<li><strong>Default Subnet Mask</strong>: <code inline="">255.255.255.0</code></li>
-<li><strong>Total Hosts</strong>: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>8</mn></msup><mo>−</mo><mn>2</mn><mo>=</mo><mn>254</mn></mrow><annotation encoding="application/x-tex">2^8 - 2 = 254</annotation></semantics></math></span> (since 8 bits are available for hosts, and we subtract 2 for the network and broadcast addresses).</li>
-</ul>
+
+<img width="470" alt="Screenshot 2025-03-12 at 8 28 31 AM" src="https://github.com/user-attachments/assets/f826a544-17c1-4a75-b142-aea053ae0816" />
+
+
 <hr>
-<h3><strong>2. Requirement: Create 4 Subnets</strong></h3>
-<ul>
-<li>To divide the network into <strong>4 subnets</strong>, you need to <strong>borrow bits</strong> from the host portion.</li>
-<li><strong>Formula to determine bits to borrow</strong>:
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup><mo>≥</mo><mtext>number&nbsp;of&nbsp;required&nbsp;subnets</mtext></mrow><annotation encoding="application/x-tex">2^n \geq \text{number of required subnets}</annotation></semantics></math></span>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mn>2</mn><mn>2</mn></msup><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2^2 = 4</annotation></semantics></math></span>
-</li>
-<li>So, <strong>2 bits</strong> need to be borrowed from the host portion.</li>
-</ul>
+
+<img width="480" alt="Screenshot 2025-03-12 at 8 29 57 AM" src="https://github.com/user-attachments/assets/c72be256-a73b-419e-bd60-2df621b7d241" />
+
+
+
 <hr>
-<h3><strong>3. New Subnet Mask</strong></h3>
-<ul>
-<li>Original subnet mask: <code inline="">/24</code> → <strong><code inline="">255.255.255.0</code></strong></li>
-<li>Borrowing 2 bits adds to the subnet portion, so the new CIDR is:
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>24</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>26</mn></mrow><annotation encoding="application/x-tex">24 + 2 = 26</annotation></semantics></math></span>
-</li>
-<li>New subnet mask: <strong><code inline="">/26</code></strong> → <strong><code inline="">255.255.255.192</code></strong>
-<ul>
-<li>Why 192? In binary, the last octet looks like this:
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>11000000</mn><mo>=</mo><mn>192</mn></mrow><annotation encoding="application/x-tex">11000000 = 192</annotation></semantics></math></span>
-The first two bits are for the subnet, and the remaining six are for the hosts.</li>
-</ul>
-</li>
-</ul>
-<hr>
-<h3><strong>4. Calculating Subnet Ranges</strong></h3>
-<ul>
-<li><strong>Block size</strong> is determined by:
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>256</mn><mo>−</mo><mn>192</mn><mo>=</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">256 - 192 = 64</annotation></semantics></math></span>
-</li>
+
+<img width="460" alt="Screenshot 2025-03-12 at 8 30 43 AM" src="https://github.com/user-attachments/assets/4fdcd979-24bc-4632-aadb-ba196b8e11e5" />
+
+---
+
+<img width="378" alt="Screenshot 2025-03-12 at 8 31 10 AM" src="https://github.com/user-attachments/assets/8cf03875-0012-4593-8f34-cddc82fef66a" />
+
+
+
+
 <li>This means each subnet will increment by 64 in the last octet.</li>
 </ul>
 <hr>
