@@ -81,6 +81,79 @@ Suppose you need **4 subnets** from the `192.168.1.0/24` network.
 
 ---
 
+<html><head></head><body><p>Let's break down the subnetting process step by step for the <strong>192.168.1.0/24</strong> network.</p>
+<hr>
+<h3><strong>1. Original Network Information</strong></h3>
+<ul>
+<li><strong>Network Address</strong>: <code inline="">192.168.1.0</code></li>
+<li><strong>CIDR Notation</strong>: <code inline="">/24</code></li>
+<li><strong>Default Subnet Mask</strong>: <code inline="">255.255.255.0</code></li>
+<li><strong>Total Hosts</strong>: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>8</mn></msup><mo>−</mo><mn>2</mn><mo>=</mo><mn>254</mn></mrow><annotation encoding="application/x-tex">2^8 - 2 = 254</annotation></semantics></math></span> (since 8 bits are available for hosts, and we subtract 2 for the network and broadcast addresses).</li>
+</ul>
+<hr>
+<h3><strong>2. Requirement: Create 4 Subnets</strong></h3>
+<ul>
+<li>To divide the network into <strong>4 subnets</strong>, you need to <strong>borrow bits</strong> from the host portion.</li>
+<li><strong>Formula to determine bits to borrow</strong>:
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup><mo>≥</mo><mtext>number&nbsp;of&nbsp;required&nbsp;subnets</mtext></mrow><annotation encoding="application/x-tex">2^n \geq \text{number of required subnets}</annotation></semantics></math></span>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mn>2</mn><mn>2</mn></msup><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2^2 = 4</annotation></semantics></math></span>
+</li>
+<li>So, <strong>2 bits</strong> need to be borrowed from the host portion.</li>
+</ul>
+<hr>
+<h3><strong>3. New Subnet Mask</strong></h3>
+<ul>
+<li>Original subnet mask: <code inline="">/24</code> → <strong><code inline="">255.255.255.0</code></strong></li>
+<li>Borrowing 2 bits adds to the subnet portion, so the new CIDR is:
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>24</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>26</mn></mrow><annotation encoding="application/x-tex">24 + 2 = 26</annotation></semantics></math></span>
+</li>
+<li>New subnet mask: <strong><code inline="">/26</code></strong> → <strong><code inline="">255.255.255.192</code></strong>
+<ul>
+<li>Why 192? In binary, the last octet looks like this:
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>11000000</mn><mo>=</mo><mn>192</mn></mrow><annotation encoding="application/x-tex">11000000 = 192</annotation></semantics></math></span>
+The first two bits are for the subnet, and the remaining six are for the hosts.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3><strong>4. Calculating Subnet Ranges</strong></h3>
+<ul>
+<li><strong>Block size</strong> is determined by:
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>256</mn><mo>−</mo><mn>192</mn><mo>=</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">256 - 192 = 64</annotation></semantics></math></span>
+</li>
+<li>This means each subnet will increment by 64 in the last octet.</li>
+</ul>
+<hr>
+<h3><strong>Subnet Breakdown</strong></h3>
+
+Subnet | Network Address | First Host | Last Host | Broadcast Address
+-- | -- | -- | -- | --
+1 | 192.168.1.0 | 192.168.1.1 | 192.168.1.62 | 192.168.1.63
+2 | 192.168.1.64 | 192.168.1.65 | 192.168.1.126 | 192.168.1.127
+3 | 192.168.1.128 | 192.168.1.129 | 192.168.1.190 | 192.168.1.191
+4 | 192.168.1.192 | 192.168.1.193 | 192.168.1.254 | 192.168.1.255
+
+
+<hr>
+<h3><strong>5. How Many Hosts Per Subnet?</strong></h3>
+<ul>
+<li>Remaining host bits: <strong>6 bits</strong> (since we borrowed 2 out of 8).</li>
+<li>Number of hosts per subnet:
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mn>2</mn><mn>6</mn></msup><mo>−</mo><mn>2</mn><mo>=</mo><mn>62</mn><mtext>&nbsp;usable&nbsp;hosts</mtext></mrow><annotation encoding="application/x-tex">2^6 - 2 = 62 \text{ usable hosts}</annotation></semantics></math></span>
+(Subtract 2 for the network and broadcast addresses.)</li>
+</ul>
+<hr>
+<h3>✅ <strong>Key Points to Remember</strong>:</h3>
+<ul>
+<li>Borrowing <strong>2 bits</strong> gives you <strong>4 subnets</strong>.</li>
+<li>Each subnet supports <strong>62 usable hosts</strong>.</li>
+<li>The increment in each subnet is <strong>64</strong>, based on the block size.</li>
+<li>The subnet mask <strong><code inline="">255.255.255.192</code></strong> reflects the 2 borrowed bits.</li>
+</ul>
+
+
+---
+
 ## 🚀 **Key Points to Remember**  
 - Subnet masks are essential for **efficient IP addressing** and **routing decisions**.  
 - Cisco devices use subnet masks to differentiate between **network and host** portions.  
