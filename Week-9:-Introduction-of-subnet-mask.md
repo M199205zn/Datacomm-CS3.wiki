@@ -66,6 +66,9 @@ Router# write memory
 
 ---
 
+![image](https://github.com/user-attachments/assets/ddded467-ee15-4c51-903d-ffe4aaec3d73)
+
+
 ## 🧮 **Subnetting Example in Cisco**  
 Suppose you need **4 subnets** from the `192.168.1.0/24` network.
 
