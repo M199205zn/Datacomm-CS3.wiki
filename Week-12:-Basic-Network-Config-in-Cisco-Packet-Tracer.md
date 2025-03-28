@@ -87,6 +87,20 @@ By the end of this lesson, students should be able to:
 
 ---
 
+
+**Enable Interfaces on the Router:**  
+   - Enter CLI mode on the router and execute the following commands:  
+     ```
+     enable
+     configure terminal
+     interface FastEthernet 0/0
+     ip address 192.168.1.1 255.255.255.0
+     no shutdown
+     exit
+     end
+     ```
+
+
 ## **Summary and Conclusion**
 In this lesson, students learned how to configure a basic network using Cisco Packet Tracer. They identified essential devices, configured routers and switches, assigned IP addresses, and tested connectivity. Understanding troubleshooting techniques and networking protocols will help students design and maintain efficient networks.
 
